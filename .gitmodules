@@ -1,0 +1,3 @@
+[submodule "external/shape-of-motion"]
+	path = external/shape-of-motion
+	url = git@github.com:vye16/shape-of-motion.git
