@@ -1,0 +1,32 @@
+--- a/flow3d/trainer.py
++++ b/flow3d/trainer.py
+@@ -572,7 +572,13 @@
+         for _current_xys, _current_radii, _current_img_wh in zip(
+             self._batched_xys, self._batched_radii, self._batched_img_wh
+         ):
+-            sel = _current_radii > 0
++            # Newer gsplat versions report separate x and y radii.
++            if _current_radii.ndim == _current_xys.ndim:
++                sel = (_current_radii > 0).all(dim=-1)
++                radii = _current_radii[sel].amax(dim=-1)
++            else:
++                sel = _current_radii > 0
++                radii = _current_radii[sel]
+             gidcs = torch.where(sel)[1]
+             # normalize grads to [-1, 1] screen space
+             xys_grad = _current_xys.grad.clone()
+@@ -584,11 +590,9 @@
+             self.running_stats["vis_count"].index_add_(
+                 0, gidcs, torch.ones_like(gidcs, dtype=torch.int64)
+             )
+-            max_radii = torch.maximum(
+-                self.running_stats["max_radii"].index_select(0, gidcs),
+-                _current_radii[sel] / max(_current_img_wh),
+-            )
+-            self.running_stats["max_radii"].index_put((gidcs,), max_radii)
++            self.running_stats["max_radii"].scatter_reduce_(
++                0, gidcs, radii / max(_current_img_wh), reduce="amax"
++            )
+         return True
+ 
+     @torch.no_grad()
