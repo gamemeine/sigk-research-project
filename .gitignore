@@ -1,4 +1,6 @@
 data
+!repro/ml-sharp/data/
+!repro/ml-sharp/data/teaser.jpg
 .venv
 results
 
