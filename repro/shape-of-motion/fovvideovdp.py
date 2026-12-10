@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 import json
+import os
 import sys
 from importlib.metadata import version
 from itertools import groupby
@@ -111,13 +112,14 @@ def rgb_bytes(render):
     return render.clamp(0, 1).mul(255).round().byte().cpu().numpy()
 
 
-def score_video(data_dir, clip, references, renders, display):
+def score_video(data_dir, clip, references, renders, display, *, fps=None):
     from pyfvvdp import fvvdp
 
-    fps = float(json.loads((data_dir / "extra.json").read_text())["fps"])
+    if fps is None:
+        fps = float(json.loads((data_dir / "extra.json").read_text())["fps"])
     camera_ids, time_ids, _ = zip(*clip, strict=True)
     height, width = references[0].shape[:2]
-    metric = fvvdp(display_name=display, color_space="sRGB", device=torch.device("cuda"))
+    metric = fvvdp(display_name=display, color_space="sRGB", device=torch.device(os.environ.get("MOSCA_FOV_DEVICE", "cuda")))
     score, _ = metric.predict(
         np.stack(renders), np.stack(references), dim_order="FHWC", frames_per_second=fps
     )

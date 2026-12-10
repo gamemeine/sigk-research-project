@@ -1,0 +1,14 @@
+{
+  "gpu": {
+    "name": "Tesla T4",
+    "memory_mib": 15360,
+    "driver": "580.82.07",
+    "stack": "cu118",
+    "arch": "7.5",
+    "cuda": "11.8.0",
+    "gcc": "11"
+  },
+  "mosca_revision": "02404d2841b4e0dc2d9074860950bce5da579656",
+  "bundle_sha256": "6cc9051dacd26043650cc78a56d8d802d171782a655508d95328f049c689bac6",
+  "max_jobs": 2
+}

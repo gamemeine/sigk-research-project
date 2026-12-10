@@ -1,6 +1,8 @@
 data
 !repro/ml-sharp/data/
 !repro/ml-sharp/data/teaser.jpg
+/external/mosca/
+/.downloads/
 .venv
 results
 

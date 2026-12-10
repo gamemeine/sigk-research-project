@@ -1,0 +1,43 @@
+{
+  "dataset": "iphone",
+  "scene": "paper-windmill",
+  "profile": "iphone_fit",
+  "run": "iphone_fit_native_add3_20261210_005949",
+  "protocol": "DyCheck / TTO / covisibility mask",
+  "resolution": [
+    360,
+    480
+  ],
+  "rows": [
+    {
+      "camera": "all",
+      "frames": 419,
+      "mpsnr": 22.36685057756155,
+      "mssim": 0.7448763315319161,
+      "mlpips": 0.1563135483857642,
+      "fovvideovdp_jod": null
+    },
+    {
+      "camera": 1,
+      "frames": 219,
+      "mpsnr": 22.854416738362072,
+      "mssim": 0.7723701253329238,
+      "mlpips": 0.144032043140693,
+      "fovvideovdp_jod": null
+    },
+    {
+      "camera": 2,
+      "frames": 200,
+      "mpsnr": 21.832965631484985,
+      "mssim": 0.7147706273198128,
+      "mlpips": 0.1697617966291171,
+      "fovvideovdp_jod": null
+    }
+  ],
+  "videos": [
+    "cam2_00077-00276_comparison.mp4",
+    "cam1_00000-00139_comparison.mp4",
+    "cam1_00198-00276_comparison.mp4"
+  ],
+  "fovvideovdp": null
+}

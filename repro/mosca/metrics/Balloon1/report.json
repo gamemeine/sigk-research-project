@@ -1,0 +1,33 @@
+{
+  "dataset": "nvidia",
+  "scene": "Balloon1",
+  "profile": "nvidia_fit",
+  "run": "nvidia_fit_native_add3_20261209_205143",
+  "protocol": "RoDynRF / TTO / fixed v000",
+  "resolution": [
+    480,
+    270
+  ],
+  "rows": [
+    {
+      "camera": "all",
+      "frames": 12,
+      "psnr": 23.65603962060193,
+      "ssim": 0.8003816641207098,
+      "lpips": 0.09849022623772423,
+      "fovvideovdp_jod": null
+    },
+    {
+      "camera": 0,
+      "frames": 12,
+      "psnr": 23.656039620601927,
+      "ssim": 0.8003816641207098,
+      "lpips": 0.09849022623772423,
+      "fovvideovdp_jod": null
+    }
+  ],
+  "videos": [
+    "cam0_00000-00011_comparison.mp4"
+  ],
+  "fovvideovdp": null
+}

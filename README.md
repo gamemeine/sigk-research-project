@@ -4,6 +4,7 @@
 
 1. [Shape of Motion](https://arxiv.org/abs/2407.13764) in `repro/shape-of-motion/` (see local `README.md` for instructions)
 2. [SHARP](https://arxiv.org/abs/2512.10685) (single-image 3DGS prediction, applied frame by frame) in `repro/ml-sharp/`
+3. [MoSca](https://arxiv.org/abs/2405.17421) in `repro/mosca/` (see [local README](repro/mosca/README.md) for Colab instructions, results and reconstruction previews)
 
 ## Baseline results
 

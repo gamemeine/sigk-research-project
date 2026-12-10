@@ -1,0 +1,40 @@
+diff --git a/eval_utils/eval_dyncheck.py b/eval_utils/eval_dyncheck.py
+--- a/eval_utils/eval_dyncheck.py
++++ b/eval_utils/eval_dyncheck.py
+@@ -179,10 +179,12 @@
+     df.to_excel(osp.join(save_dir, f"{save_prefix}dycheck_metrics.xlsx"), index=False)
+ 
+     viz_fns = sorted(
+-        [f for f in os.listdir(save_viz_dir) if "tto" not in f and f.endswith("jpg")]
++        [f for f in os.listdir(save_viz_dir) if f.endswith(".png")]
+     )
+-    frames = [imageio.imread(osp.join(save_viz_dir, f)) for f in viz_fns]
+-    imageio.mimsave(save_viz_dir + ".mp4", frames)
++    if viz_fns:
++        with imageio.get_writer(save_viz_dir + ".mp4") as writer:
++            for f in viz_fns:
++                writer.append_data(imageio.imread(osp.join(save_viz_dir, f)))
+     return
+ 
+ 
+diff --git a/eval_utils/eval_nvidia.py b/eval_utils/eval_nvidia.py
+--- a/eval_utils/eval_nvidia.py
++++ b/eval_utils/eval_nvidia.py
+@@ -40,7 +40,7 @@
+         img = cv2.imread(pred_fn)
+ 
+         _psnr = cv2.PSNR(img_true, img)
+-        _ssim = structural_similarity(img_true, img, multichannel=True)
++        _ssim = structural_similarity(img_true, img, channel_axis=-1, data_range=255)
+         _lpips = lpips_loss.forward(im2tensor(img_true), im2tensor(img)).item()
+ 
+         psnr_list.append(_psnr)
+@@ -126,7 +126,7 @@
+ 
+             img = readimage(data_dir, sequence, time, method)
+             PSNR = cv2.PSNR(img_true, img)
+-            SSIM = structural_similarity(img_true, img, multichannel=True)
++            SSIM = structural_similarity(img_true, img, channel_axis=-1, data_range=255)
+             LPIPS = lpips_loss.forward(im2tensor(img_true), im2tensor(img)).item()
+ 
+             PSNRs[method_idx] += PSNR
