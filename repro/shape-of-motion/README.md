@@ -16,7 +16,7 @@ Wszystkie skrypty wykonujemy z poziomu głównego repozytorium.
 
 ## Uruchomienie przykładowego checkpointu
 
-W celu uruchomienia przykładowego checkpointu (dla przykładu `external/shape-of-motion/data/iphone/paper-windmill`) wystarczy uruchomić:
+W celu uruchomienia przykładowego checkpointu (dla przykładu `repro/shape-of-motion/shape-of-motion/data/iphone/paper-windmill`) wystarczy uruchomić:
 
 ```bash
 repro/shape-of-motion/run_example.sh
@@ -32,18 +32,18 @@ Trening jest odpalany dla poszczególnego wideo i polega na wyestomowaniu gaussi
 DATASET=iphone VIDEO=backpack repro/shape-of-motion/train.sh
 ```
 
-na jednej karcie A100 40GB trening jednego wideo trwa ~1h. Checkpointy zapisują się w `external/shape-of-motion/work_dirs/<VIDEO>`. Po zakończeniu treningu można uruchomić wizualizację w taki sam sposób jak w sekcji powyżej, np. `WORK_DIR=external/shape-of-motion/work_dirs/backpack repro/shape-of-motion/run_example.sh`.
+na jednej karcie A100 40GB trening jednego wideo trwa ~1h. Checkpointy zapisują się w `repro/shape-of-motion/shape-of-motion/work_dirs/<VIDEO>`. `run_example.sh` interpretuje `WORK_DIR` względem katalogu submodułu. Po zakończeniu treningu uruchom wizualizację poleceniem `WORK_DIR=work_dirs/backpack repro/shape-of-motion/run_example.sh`.
 
 ## Ewaluacja
 
 Z głównego katalogu repozytorium trzeba uruchomić skrypt `evaluate.py`, podając katalog danych sceny i katalog checkpointu. Przykład dla gotowego modelu paper-windmill:
 
 ```bash
-source external/shape-of-motion/.venv/bin/activate
+source repro/shape-of-motion/shape-of-motion/.venv/bin/activate
 
 python repro/shape-of-motion/evaluate.py \
-  --data-dir external/shape-of-motion/data/iphone/paper-windmill \
-  --work-dir external/shape-of-motion/checkpoints/paper-windmill
+  --data-dir repro/shape-of-motion/shape-of-motion/data/iphone/paper-windmill \
+  --work-dir repro/shape-of-motion/shape-of-motion/checkpoints/paper-windmill
 ```
 
 Skrypt liczy PSNR, SSIM i LPIPS na klatkach walidacyjnych z maską współwidoczności. Dodatkowo, uwzględniana jest metryka [FovVideoVDP (JOD)](https://github.com/gfxdisp/FovVideoVDP) liczona na pełnych kadrach najdłuższego ciągłego fragmentu z jednej kamery.

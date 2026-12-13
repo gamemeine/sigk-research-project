@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-cd external/shape-of-motion
+cd repro/shape-of-motion/shape-of-motion
 
 while read -r dataset name id; do
     dir="data/$dataset"

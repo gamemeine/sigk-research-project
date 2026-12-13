@@ -199,5 +199,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.frames is not None and args.frames < 2:
         parser.error("--frames must be at least 2")
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "external" / "shape-of-motion"))
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "shape-of-motion"))
     main(args)

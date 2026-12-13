@@ -2,7 +2,7 @@
 
 set -e
 
-cd external/shape-of-motion
+cd repro/shape-of-motion/shape-of-motion
 source .venv/bin/activate
 
 nvrtc_dir=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib") + "/nvidia/cuda_nvrtc/lib")')

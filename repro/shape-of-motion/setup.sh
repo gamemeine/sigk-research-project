@@ -6,11 +6,12 @@ git submodule update --init --recursive
 
 ## Apply the training fix to the Shape of Motion submodule
 patch="$PWD/repro/shape-of-motion/gsplat-radii.patch"
-if ! git -C external/shape-of-motion apply --reverse --check "$patch" 2>/dev/null; then
-    git -C external/shape-of-motion apply "$patch"
+submodule_dir="repro/shape-of-motion/shape-of-motion"
+if ! git -C "$submodule_dir" apply --reverse --check "$patch" 2>/dev/null; then
+    git -C "$submodule_dir" apply "$patch"
 fi
 
-cd external/shape-of-motion
+cd "$submodule_dir"
 
 ## Python envirionment
 uv venv --python 3.10 .venv

@@ -181,5 +181,5 @@ if __name__ == "__main__":
         parser.error("--frames must be at least 2")
     logging.basicConfig(format="%(message)s", handlers=[RichHandler(show_path=False)])
     logger.setLevel(logging.INFO)
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "external" / "shape-of-motion"))
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "shape-of-motion"))
     main(args)

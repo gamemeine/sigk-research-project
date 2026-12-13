@@ -1,6 +1,6 @@
 #!/bin/bash
 
-cd external/shape-of-motion
+cd repro/shape-of-motion/shape-of-motion || exit
 
 source .venv/bin/activate
 
