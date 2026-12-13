@@ -50,16 +50,14 @@ Skrypt liczy PSNR, SSIM i LPIPS na klatkach walidacyjnych z maską współwidocz
 
 ## Uzyskane wyniki
 
-Uruchomiono ewaluację dla udostępnionego checkpointu `paper-windmill` oraz przykładowo wytrenowanego `backpack`. Wyniki przedstawiono w poniższej tabeli.
+| Dataset | Scene | Split | Eval cameras | mPSNR ↑ | PSNR ↑ | mSSIM ↑ | SSIM ↑ | mLPIPS ↓ | LPIPS ↓ | FovVideoVDP ↑ |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| iPhone | paper-windmill (released checkpoint)* | val | 1, 2 | 19,48 dB | 19,27 dB | 0,558 | 0,541 | 0,199 | 0,210 | 5,582 JOD |
+| NVIDIA | Balloon1 (ours) | val | 1, 2, 3  | 23,96 dB | 23,09 dB | 0,793 | 0,781 | 0,057 | 0,069 | 6,333 JOD |
+| NVIDIA | Balloon1 ([authors, Tabela 3](https://arxiv.org/html/2407.13764v2#S4.SS5)) | val |  | 23,90 dB | - | 0,79 | - | 0,058 | - | - |
 
-| Data | Video | Split | PSNR ↑ | SSIM ↑ | LPIPS ↓ | FovVideoVDP ↑ |
-|---|---|---|---:|---:|---:|---:|
-| iPhone | paper-windmill* | val | 19,48 dB | 0,558 | 0,199 | 5,582 JOD |
-| iPhone | backpack** | train | 25,59 dB | 0,868 | 0,154 | 7,531 JOD |
 
-\* Użyto checkpointu autorów z kroku 17 400. PSNR, SSIM i LPIPS policzono na 419 klatkach walidacyjnych z kamer 1 i 2, z maską współwidoczności. FovVideoVDP policzono na tych samych 419 klatkach w pełnym kadrze (720 × 960, 30 FPS, profil standard_fhd). Wyniki fragmentów uśredniono z wagami proporcjonalnymi do liczby klatek.
-
-\*\* Ewaluacja na danych treningowych, nie należy wyników porównywać z innymi wierszami. Video backpack nie zawiera przykładów walidacyjnych, stąd wyniki raportowane są dla klatek treningowych (dla sprawdzenia czy trening działa).
+\* Użyto checkpointu autorów z kroku 17 400. 
 
 ## Przykładowe rekonstrukcje
 
@@ -69,6 +67,6 @@ Oryginalne nagranie jest po lewej, rekonstrukcja po prawej.
 
 [![paper-windmill, split walidacyjny, kamera 2](../../assets/shape-of-motion/paper-windmill_val_cam2_00077-00276_comparision.gif)](../../assets/shape-of-motion/paper-windmill_val_cam2_00077-00276_comparision.mp4)
 
-### `backpack`
+### `Balloon1`
 
-[![backpack, split treningowy, kamera 0](../../assets/shape-of-motion/backpack_train_cam0_00000-00179_comparison.gif)](../../assets/shape-of-motion/backpack_train_cam0_00000-00179_comparison.mp4)
+[![Balloon1, split walidacyjny, kamera 3](../../assets/shape-of-motion/Balloon1_val_cam3_00000-00191_comparison.gif)](../../assets/shape-of-motion/Balloon1_val_cam3_00000-00191_comparison.mp4)
